@@ -1,4 +1,4 @@
 this is the v1.0.0 of the Cellar music app, The whole goal of this app is just to have a music player where you can play you downloaded music without ads with a more "premium" look and feel.
-This project is mostly vibe-coded, where the Releases Button is Click on cellar v1.0.0 To download the current version of Cellar ------------------>
+This project is mostly vibe-coded, where the Releases Button is Click on cellar v1.0.0 To download the current version of Cellar -------------------------------->
 
 
