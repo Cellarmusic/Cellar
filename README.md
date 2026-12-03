@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Cellarmusic/Cellar/releases/tag/music"><b>⬇ Windows 1.2.0</b></a>
+  <a href="https://github.com/Cellarmusic/Cellar/releases/tag/v1.3.0"><b>⬇ Windows 1.3.0</b></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/Cellarmusic/Cellar/releases/tag/New"><b>⬇ Android 1.0.0</b></a>
   &nbsp;·&nbsp;
@@ -34,6 +34,9 @@ and just want a beautiful, fast player for it.
 - 🔍 **Search**, ❤️ **Favorites** and 📃 **Playlists**
 - 🖥️ **Fullscreen player** with a queue panel (Up next / Played)
 - 🌈 **Visualizer** and customizable themes and wallpapers
+- 💓 **Beat-reactive background** that pulses on the actual beat (Windows)
+- 🎛️ **Settings profiles**: save your whole look and switch in one click (Windows)
+- 🖼️ **Favourite wallpapers** with timed shuffle and a new one on every launch (Windows)
 - ⏯️ **Picks up where you left off**: same song, same position, same queue
 - ⬇️ **Download tab**: paste a link to add music to your library, tagged with cover art
 - 📱 **Android**: background playback, lock-screen and notification controls, headphone buttons, and a battery-friendly performance mode
@@ -42,7 +45,7 @@ and just want a beautiful, fast player for it.
 
 | Platform | Version | Get it |
 |---|---|---|
-| Windows | 1.2.0 | [Cellar.PC.1.2.0.zip](https://github.com/Cellarmusic/Cellar/releases/tag/music) |
+| Windows | 1.3.0 | [Cellar.PC.1.3.0.zip](https://github.com/Cellarmusic/Cellar/releases/tag/v1.3.0) |
 | Android 7.0+ | 1.0.0 | [Cellar-Android .apk](https://github.com/Cellarmusic/Cellar/releases/tag/New) |
 | iOS (iPhone) | 1.0.0 beta | [Cellar-iOS-1.0.0.ipa](https://github.com/Cellarmusic/Cellar/releases/tag/ios-1.0.0) |
 
