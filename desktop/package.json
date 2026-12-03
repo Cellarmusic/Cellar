@@ -1,0 +1,36 @@
+{
+  "name": "cellar",
+  "version": "1.0.0",
+  "description": "Cellar",
+  "main": "main.js",
+  "author": "Cellar",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "app.cellar.player",
+    "productName": "Cellar",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "jsmediatags.min.js",
+      "fonts/*",
+      "wallpaper.mp4",
+      "icon.ico",
+      "icon.png",
+      "supabase.js",
+      "sync-config.js",
+      "cellar-sync.js"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "icon.ico"
+    }
+  }
+}
