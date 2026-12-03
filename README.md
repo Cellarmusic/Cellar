@@ -46,7 +46,7 @@ and just want a beautiful, fast player for it.
 | Platform | Version | Get it |
 |---|---|---|
 | Windows | 1.3.0 | [Cellar.PC.1.3.0.zip](https://github.com/Cellarmusic/Cellar/releases/tag/v1.3.0) |
-| Android | 1.3.0 | [Cellar-Android-1.3.0.apk](https://github.com/Cellarmusic/Cellar/releases/tag/android-1.3.0) |
+| Android 7.0+ | 1.3.0 | [Cellar-Android-1.3.0.apk](https://github.com/Cellarmusic/Cellar/releases/tag/android-1.3.0) |
 | iOS (iPhone) | 1.0.0 beta | [Cellar-iOS-1.0.0.ipa](https://github.com/Cellarmusic/Cellar/releases/tag/ios-1.0.0) |
 
 All versions are on the [**Releases**](https://github.com/Cellarmusic/Cellar/releases) page.
