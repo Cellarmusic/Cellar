@@ -1,5 +1,8 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Cellar</title>
 <script src="jsmediatags.min.js"></script>
+<script src="supabase.js"></script>
+<script src="sync-config.js"></script>
+<script src="cellar-sync.js"></script>
 <style>
 @font-face{font-family:"Geist";font-weight:400;font-display:swap;size-adjust:84%;src:url(fonts/geist-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Geist";font-weight:400;font-display:swap;size-adjust:84%;src:url(fonts/geist-latin-ext-400.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -930,7 +933,7 @@ body.pm .ink.nt,body.pm .ind.nt{transition:none}
 <script>
 const $=s=>document.querySelector(s),L=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch{return d}},V=(k,v)=>localStorage[k]=JSON.stringify(v);
 const S={lib:[],pls:L('pls',[]).map(p=>p.ids?p:{id:p.id,name:p.name,src:p.src,ids:(p.tracks||[]).filter(t=>t.sid&&t.sid.startsWith('local:')).map(t=>t.sid.slice(6))}).filter(p=>p.ids.length||p.src!=='spotify'),fav:new Set(L('fav',[])),hist:L('hist',[]),ov:L('ov',{}),cfg:{accent:'violet',glass:true,vol:.8,blurOn:true,blurHome:false,blurOther:true,blurPx:12,cursor:true,anim:true,click:false,clickVol:40,pmotion:true,beat:false,beatSens:60,beatStr:50,aurora:true,viz:true,vizStyle:'bars',vizSens:1.5,vizH:260,vizPos:'center',fade:true,fin:2,fout:2,tgrad:true,tgradAmt:60,...L('cfg',{})},tab:'viz',hidden:[],fo:0,ft:0,q:[],qi:-1,view:'home',arg:null,shuf:0,rep:0,tr:{},folders:[],mm:{},shown:[],imp:null,pos:L('pos')};
-const save=()=>{V('pls',S.pls);V('fav',[...S.fav]);V('hist',S.hist.slice(0,60));V('ov',S.ov);V('cfg',S.cfg)};
+const save=()=>{V('pls',S.pls);V('fav',[...S.fav]);V('hist',S.hist.slice(0,60));V('ov',S.ov);V('cfg',S.cfg);window.cellarSync&&cellarSync.changed()};
 /* accent presets: single source of truth, applied as CSS variables on :root (see :root tokens) */
 const ACC={violet:{n:'Violet',c:'#A78BFA',h:'#B9A1FF',a:'#8B6CE6',g:'rgba(167,139,250,.25)',on:'#0d0618',u1:'#8B6CFF',u2:'#3D7BFF',u3:'#2CD3C1',b:['#4f46e5','#8b5cf6','#db2777']},blue:{n:'Blue',c:'#75A9FF',h:'#91BBFF',a:'#568BE8',g:'rgba(117,169,255,.25)',on:'#06101f',u1:'#4D8DFF',u2:'#8A63F5',u3:'#2CD3C1',b:['#1d4ed8','#0ea5e9','#14b8a6']},amber:{n:'Amber',c:'#E5A45B',h:'#F0B875',a:'#C9883F',g:'rgba(229,164,91,.25)',on:'#1c1105',u1:'#E5A45B',u2:'#7C6CF0',u3:'#33C9B5',b:['#b45309','#ea580c','#e11d48']}};
 let accRGB='167,139,250',au2RGB='61,123,255',au3RGB='44,211,193';
@@ -983,7 +986,7 @@ const urlOf=p=>'file:///'+encodeURI(p.replace(/\\/g,'/')).replace(/[#?]/g,c=>'%'
 const dur=p=>new Promise(r=>{const a=new Audio();a.preload='metadata';a.src=urlOf(p);a.onloadedmetadata=()=>r(a.duration);a.onerror=()=>r(0)});
 const tags=async p=>{try{const b=await native.read(p,/\.m4a$/i.test(p)?0:3e6);return await new Promise(r=>jsmediatags.read(new Blob([b]),{onSuccess:x=>r(x.tags),onError:()=>r({})}))}catch{return{}}};
 const thumb=async pic=>{try{const bm=await createImageBitmap(new Blob([new Uint8Array(pic.data)],{type:pic.format})),c=document.createElement('canvas'),k=Math.min(1,160/Math.max(bm.width,bm.height));c.width=bm.width*k;c.height=bm.height*k;c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.7)}catch{return''}};
-const persist=()=>native.saveIdx({folders:S.folders,tracks:S.lib,hidden:S.hidden});
+const persist=()=>{window.cellarSync&&cellarSync.libChanged();return native.saveIdx({folders:S.folders,tracks:S.lib,hidden:S.hidden})};
 async function ingest(files){const have=new Set(S.lib.map(t=>t.path)),hid=new Set(S.hidden),fs=files.filter(f=>!have.has(f.path)&&!hid.has(f.path));let n=0;
 for(const f of fs){const g=await tags(f.path),name=f.path.split(/[\\/]/).pop().replace(/\.\w+$/,''),sp=name.split(' - ');
 S.lib.push({id:f.path,path:f.path,root:f.root,size:f.size,name,title:g.title||(sp.length>1?sp.slice(1).join(' - '):name),artist:g.artist||(sp.length>1?sp[0]:'Unknown artist'),album:g.album||'Unknown album',dur:await dur(f.path),bpm:+(g.TBPM?.data||0)||0,art:g.picture?await thumb(g.picture):'',added:Date.now()+n});
@@ -1247,7 +1250,7 @@ viz:()=>`<section class="cd vzp${S.cfg.viz?'':' isoff'}"><canvas></canvas><span 
 effects:()=>cd('Background blur','Soften the wallpaper behind your music',tg('Page-specific blur','blurOn','Blur the wallpaper behind page content')+tg('Homepage blur','blurHome',null,{dep:'blurOn'})+tg('Other pages blur','blurOther',null,{dep:'blurOn'})+sl('Blur intensity','blurPx',0,30,1,'px',{dep:'blurOn'}))
 +cd('Motion','Transitions and movement',tg('Interface animations','anim','Page transitions, hover effects and beat-reactive motion')+tg('Premium transitions','pmotion','Smooth fades between pages and settings tabs, with soft staggered reveals',{dep:'anim'})),
 general:()=>cd('Music library','Folders Cellar scans for music',foldersHtml()+`<div class=cf><button class=btn onclick="pickFolder()">Add folder</button><button class="btn g" onclick="syncLib()">Rescan</button><button class="btn g" onclick="S.hidden=[];persist();syncLib()">Restore removed songs (${S.hidden.length})</button></div>`)
-+cd('Profile',null,fld('Username','Shown in your greeting and at the top right',`<button class="btn g" onclick="nameEdit()">${S.cfg.user?'Change name':'Set name'}</button>`))
++cd('Profile',null,fld('Username','Shown in your greeting and at the top right',`<button class="btn g" onclick="nameEdit()">${S.cfg.user?'Change name':'Set name'}</button>`)+(window.cellarSync?fld('Cloud account',cellarSync.status(),`<button class="btn g" onclick="cellarSync.open()">${cellarSync.user()?'Manage':'Sign in'}</button>`):''))
 +cd('Appearance',null,ucp()+acp()+tg('Theme gradients','tgrad','Tint the background, sidebar and player bar with your theme’s colors')+sl('Gradient intensity','tgradAmt',0,100,1,'%',{dep:'tgrad'})+tg('Liquid Glass','glass','Frosted glass look for the sidebar, player bar, queue and cover cards (Liquid Glass style)')+tg('Custom cursor','cursor','Replace the system pointer with a soft follower')+tg('Grayscale artwork','gray','Show cover art in black and white'))
 +cd('Backup',null,fld('Playlists and favorites','Save a JSON copy you can keep','<button class="btn g" onclick="backup()">Export playlist backup</button>'))
 +cd('Keyboard shortcuts',null,'<div class=kbs><div><kbd>Space</kbd>Play / pause</div><div><kbd>←</kbd><kbd>→</kbd>Seek 5 seconds</div><div><kbd>Shift</kbd>+<kbd>←</kbd><kbd>→</kbd>Previous / next</div><div><kbd>↑</kbd><kbd>↓</kbd>Volume</div><div><kbd>M</kbd>Mute</div><div><kbd>/</kbd>Focus search</div></div>')};
@@ -1321,5 +1324,5 @@ const rmFrom=i=>{const p=S.pls.find(p=>p.id===S.arg);p.ids=p.ids.filter(x=>x!==S
 const playPl=(pi,sh)=>{const l=S.pls[pi].ids.map(id=>S.lib.find(t=>t.id===id)).filter(Boolean);if(!l.length)return toast('This playlist is empty');S.shuf=sh;play(l,sh?Math.floor(Math.random()*l.length):0)};
 const delPl=async pi=>{if(await sure('Delete this playlist?','Your music files are not touched.','Delete')){S.pls.splice(pi,1);save();go('pls')}};
 const backup=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({pls:S.pls,fav:[...S.fav]},null,1)],{type:'application/json'}));a.download='cellar-backup.json';a.click()};
-vl.value=A.volume;accent();fx();ui();userSync();render();if(!S.cfg.user)setTimeout(()=>welcome(),0);(async()=>{await wpInit();const d=await native.load();S.lib=d.tracks||[];S.folders=d.folders||[];S.hidden=d.hidden||[];restorePos();render();if(S.folders.length)syncLib()})();
+vl.value=A.volume;accent();fx();ui();userSync();render();if(!S.cfg.user)setTimeout(()=>welcome(),0);(async()=>{await wpInit();const d=await native.load();S.lib=d.tracks||[];S.folders=d.folders||[];S.hidden=d.hidden||[];restorePos();render();window.cellarSync&&cellarSync.boot();if(S.folders.length)syncLib()})();
 </script>
