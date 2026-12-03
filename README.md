@@ -14,7 +14,7 @@
   &nbsp;·&nbsp;
   <a href="https://github.com/Cellarmusic/Cellar/releases/tag/New"><b>⬇ Android 1.0.0</b></a>
   &nbsp;·&nbsp;
-  iOS <i>(in testing)</i>
+  <a href="https://github.com/Cellarmusic/Cellar/releases/tag/ios-1.0.0"><b>⬇ iOS 1.0.0 (beta)</b></a>
 </p>
 
 ---
@@ -44,13 +44,30 @@ and just want a beautiful, fast player for it.
 |---|---|---|
 | Windows | 1.2.0 | [Cellar.PC.1.2.0.zip](https://github.com/Cellarmusic/Cellar/releases/tag/music) |
 | Android 7.0+ | 1.0.0 | [Cellar-Android .apk](https://github.com/Cellarmusic/Cellar/releases/tag/New) |
-| iOS | — | In testing |
+| iOS (iPhone) | 1.0.0 beta | [Cellar-iOS-1.0.0.ipa](https://github.com/Cellarmusic/Cellar/releases/tag/ios-1.0.0) |
 
 All versions are on the [**Releases**](https://github.com/Cellarmusic/Cellar/releases) page.
 
 ### Installing
 - **Windows:** download the zip, extract it, and run Cellar.
 - **Android:** download the `.apk` on your phone and open it. If asked, allow installing apps from your browser or file manager.
+- **iPhone:** see below. It's free, but needs a computer the first time.
+
+### Installing on iPhone (free, with Sideloadly)
+iPhones don't install apps from a file directly, so you sign Cellar yourself with a free Apple ID.
+
+**You need:** an iPhone, a Windows PC or Mac, a cable, and an Apple ID (a free one is fine).
+
+1. Download **`Cellar-iOS-1.0.0.ipa`** from the [iOS release](https://github.com/Cellarmusic/Cellar/releases/tag/ios-1.0.0) (under *Assets*).
+2. Install **[Sideloadly](https://sideloadly.io)**. On Windows it also asks for iTunes and iCloud from Apple's website (not the Microsoft Store versions).
+3. Plug in your iPhone and tap **Trust** on the phone if asked.
+4. Open Sideloadly, drag the `.ipa` into it, type your Apple ID email and click **Start**. Your password goes only to Apple, to create the free signing certificate.
+5. On the iPhone:
+   - **Settings › General › VPN & Device Management** → your Apple ID → **Trust**.
+   - **Settings › Privacy & Security › Developer Mode** → on (the phone restarts; confirm **Turn On**).
+6. Open Cellar. 🎉
+
+> **Every 7 days:** with a free Apple ID the app stops opening after a week. Plug the phone in and click **Start** in Sideloadly again with the same `.ipa`. Your library and settings are kept.
 
 ## Good to know
 - Cellar plays local files only. It doesn't stream.
