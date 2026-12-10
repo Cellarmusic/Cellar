@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Cellarmusic/Cellar/releases/tag/v1.4.0"><b>⬇ Windows 1.4.0</b></a>
+  <a href="https://github.com/Cellarmusic/Cellar/releases/tag/v1.5.0"><b>⬇ Windows 1.5.0</b></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/Cellarmusic/Cellar/releases/tag/android-1.4.0"><b>⬇ Android 1.4.0</b></a>
+  <a href="https://github.com/Cellarmusic/Cellar/releases/tag/android-1.5.0"><b>⬇ Android 1.5.0</b></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/Cellarmusic/Cellar/releases/tag/ios-1.0.0"><b>⬇ iOS 1.0.0 (beta)</b></a>
 </p>
@@ -30,10 +30,11 @@ and just want a beautiful, fast player for it.
 
 ## Features
 
+- 🎬 **Cinematic look**: a startup intro, the living *Cellar orbit* record wallpaper, a 3D album you can spin, and pages that swing into view (Windows & Android)
 - 🎵 **Library**: scans your folders and reads tags, cover art and lyrics
 - 🔍 **Search**, ❤️ **Favorites** and 📃 **Playlists**
 - 🖥️ **Fullscreen player** with a queue panel (Up next / Played)
-- 🎤 **Synced lyrics** in the fullscreen player, from your files or found online (Windows & Android)
+- 🎤 **Synced lyrics** with a karaoke fill and translation into 22 languages, on Now Playing and in the fullscreen player, from your files or found online, even for slowed and sped-up edits (Windows & Android)
 - 📊 **Stats and Cellar Wrapped**: your top songs, artists and listening habits, plus a shareable Wrapped story on a schedule you choose (Windows & Android)
 - 🌈 **Visualizer** and customizable themes and wallpapers
 - 💓 **Beat-reactive background** that pulses on the actual beat (Windows & Android)
@@ -47,11 +48,11 @@ and just want a beautiful, fast player for it.
 
 | Platform | Version | Get it |
 |---|---|---|
-| Windows | 1.4.0 | [Cellar.PC.1.4.0.zip](https://github.com/Cellarmusic/Cellar/releases/tag/v1.4.0) |
-| Android 7.0+ | 1.4.0 | [Cellar-Android-1.4.0.apk](https://github.com/Cellarmusic/Cellar/releases/tag/android-1.4.0) |
+| Windows | 1.5.0 | [Cellar.PC.1.5.0.zip](https://github.com/Cellarmusic/Cellar/releases/tag/v1.5.0) |
+| Android 7.0+ | 1.5.0 | [Cellar-Android-1.5.0.apk](https://github.com/Cellarmusic/Cellar/releases/tag/android-1.5.0) |
 | iOS (iPhone) | 1.0.0 beta | [Cellar-iOS-1.0.0.ipa](https://github.com/Cellarmusic/Cellar/releases/tag/ios-1.0.0) |
 
-All versions are on the [**Releases**](https://github.com/Cellarmusic/Cellar/releases) page.
+All versions are on the [**Releases**](https://github.com/Cellarmusic/Cellar/releases) page. What changed in each one: [**CHANGELOG.md**](CHANGELOG.md).
 
 ### Installing
 - **Windows:** download the zip, extract it, and run Cellar.
